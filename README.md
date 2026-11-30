@@ -1,4 +1,5 @@
-Here's the link to access the application - https://tripplem.tech
+Here's the link to access the application - https://gbv-support-finder.vercel.app/
+Backup link (Render, may take up to a minute to wake up) - https://gbv-support-finder.onrender.com/
 This is my demo video link - https://www.loom.com/share/b8628decf8364ca8a3b9e45110c7de23
 
 ======================================
@@ -42,9 +43,9 @@ python3 server.py
 Then open http://localhost:5000 in your browser. Flask serves both the API and the frontend.
 
 ## Deployment
-On the server, install the requirements in a virtual environment and run the app with Gunicorn:
-```bash
-gunicorn --bind 127.0.0.1:5000 wsgi:app
-```
-Nginx forwards requests for https://tripplem.tech to Gunicorn on port 5000. The site must be served over HTTPS for the "Use My Location" button to work.
+The app is deployed from the `main` branch on GitHub, and every push redeploys it automatically.
+- **Vercel** - detects the Flask app in `server.py` with no extra configuration.
+- **Render** - Web Service with build command `pip install -r requirements.txt` and start command `gunicorn --bind 0.0.0.0:$PORT wsgi:app`.
+
+Both sites are served over HTTPS, which the "Use My Location" button needs.
 
