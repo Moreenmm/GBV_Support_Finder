@@ -1,5 +1,7 @@
-//API address//
-const API_BASE = ['localhost', '127.0.0.1', ''].includes(window.location.hostname)
+// API address: Flask serves the page and the API from the same place,
+// so use relative URLs. Only fall back to localhost:5000 when index.html
+// is opened directly as a file.
+const API_BASE = window.location.protocol === 'file:'
   ? 'http://localhost:5000'
   : '';
 // GLOBAL STATE
@@ -69,29 +71,34 @@ function renderCards(data) {
 }
 
 // FILTER
-function filterServices(type) {
+const filterMap = {
+  medical: 'medical',
+  legal:   'legal aid',
+  shelter: 'shelter',
+  mental:  'counselling',
+};
+
+function filterServices(type, btn) {
   currentFilter = type;
 
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.classList.remove('active');
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active');
   });
 
-  event.target.classList.add('active');
+  if (btn) btn.classList.add('active');
 
-  if (type === 'all') {
+  applyFilter();
+}
+
+// Show allResults, narrowed to the currently selected filter
+function applyFilter() {
+  if (currentFilter === 'all') {
     renderCards(allResults);
     return;
   }
 
-  const filterMap = {
-    medical: 'medical',
-    legal:   'legal aid',
-    shelter: 'shelter',
-    mental:  'counselling',
-  };
-
   const filtered = allResults.filter(
-    c => c.type?.toLowerCase() === filterMap[type]
+    c => c.type?.toLowerCase() === filterMap[currentFilter]
   );
 
   renderCards(filtered);
@@ -125,7 +132,7 @@ async function searchServices() {
 
       const res = await fetch(url);
       if (!res.ok) throw new Error('Server error');
-      data = awaitres.json();
+      data = await res.json();
 
     } catch (apiErr) {
       console.warn('API unavailable, using centers.json instead:', apiErr);
@@ -136,14 +143,15 @@ async function searchServices() {
 
       const q = location.toLowerCase();
       data = q
-        ? all.filter(c => (c.location || '').toLowerCase().includes(q))
+        ? all.filter(c =>
+            (c.location || '').toLowerCase().includes(q) ||
+            (c.county || '').toLowerCase().includes(q))
         : all;
     }
-    
-      allResults = data;
-      loading.innerHTML = '';
 
-    renderCards(allResults);
+    allResults = data;
+    loading.innerHTML = '';
+    applyFilter();
 
   } catch (err) {
     loading.innerHTML = '';
@@ -196,11 +204,18 @@ function getLocation() {
   );
 }
 
+// EMERGENCY BANNER
+function closeBanner() {
+  document.getElementById('emergencyBanner')?.classList.add('hidden');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
   searchServices();
 
   document.getElementById('locationInput')?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') searchServices();
   });
 });
-

@@ -93,11 +93,11 @@
 
     <!-- FILTER BAR -->
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterServices('all')">All</button>
-      <button class="filter-btn" onclick="filterServices('medical')">Medical</button>
-      <button class="filter-btn" onclick="filterServices('legal')">Legal</button>
-      <button class="filter-btn" onclick="filterServices('shelter')">Shelter</button>
-      <button class="filter-btn" onclick="filterServices('mental')">Counselling</button>
+      <button class="filter-btn active" onclick="filterServices('all', this)">All</button>
+      <button class="filter-btn" onclick="filterServices('medical', this)">Medical</button>
+      <button class="filter-btn" onclick="filterServices('legal', this)">Legal</button>
+      <button class="filter-btn" onclick="filterServices('shelter', this)">Shelter</button>
+      <button class="filter-btn" onclick="filterServices('mental', this)">Counselling</button>
     </div>
 
     <!-- STATES -->
@@ -105,7 +105,7 @@
 
     <div class="error-state hidden" id="errorState">
       <h3>Could not load data</h3>
-      <p>Make sure your Flask server is running on port 5000</p>
+      <p>Please try again in a moment. If you need help now, call 1195 (GBV Hotline) or 999 (Police).</p>
     </div>
 
     <div class="empty-state hidden" id="emptyState">
@@ -163,7 +163,6 @@
   <footer class="site-footer">
     <div class="container">
       <p>SafeReach — GBV Support Finder Kenya</p>
-      <span id="year"></span>
       <p>&copy; <span id="year"></span> Moreen Muthoni. All rights reserved.</p>
     </div>
   </footer>

@@ -10,9 +10,9 @@ CORS(app)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 file_path = os.path.join(BASE_DIR, "centers.json")
 
-# Load data safely
+# Load data safely (utf-8 so names like "Murang’a" are read correctly)
 try:
-    with open(file_path, "r") as f:
+    with open(file_path, "r", encoding="utf-8") as f:
         centers = json.load(f)
 except Exception as e:
     print("Error loading centers.json:", e)
@@ -20,10 +20,11 @@ except Exception as e:
 
 @app.route("/api/centers", methods=["GET"])
 def get_centers():
-    location = request.args.get("location")
+    location = request.args.get("location", "").strip()
 
+    # No location given: return every center
     if not location:
-        return jsonify([])
+        return jsonify(centers)
 
     location = location.lower()
 
@@ -41,6 +42,11 @@ def home():
 
 @app.route("/<path:filename>")
 def frontend_files(filename):
-    if filename in ("style.css", "script.js"):
+    if filename in ("style.css", "script.js", "centers.json"):
         return send_from_directory(BASE_DIR, filename)
     abort(404)
+
+if __name__ == "__main__":
+    # Local development only. In production run: gunicorn --bind 127.0.0.1:5000 wsgi:app
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)

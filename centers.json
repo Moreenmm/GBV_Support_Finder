@@ -221,24 +221,28 @@
     {
     "name": "FIDA Kenya Legal Aid Centre",
     "location": "Nairobi (Kilimani)",
+    "county": "Nairobi",
     "type": "Legal Aid",
     "phone": "020 3870420"
   },
   {
     "name": "Kituo Cha Sheria Legal Aid Centre",
     "location": "Nairobi (Eastleigh)",
+    "county": "Nairobi",
     "type": "Legal Aid",
     "phone": "020 3876663"
   },
   {
     "name": "Kenya Red Cross GBV Support & Shelter Services",
     "location": "Nairobi",
+    "county": "Nairobi",
     "type": "Shelter",
     "phone": "1199"
   },
   {
     "name": "Grace House Shelter for Survivors",
     "location": "Nairobi",
+    "county": "Nairobi",
     "type": "Shelter",
     "phone": "0722 123456"
   },
@@ -246,18 +250,21 @@
   {
     "name": "Naivasha Sub-County Hospital GBV Unit",
     "location": "Naivasha",
+    "county": "Nakuru",
     "type": "Medical",
     "phone": "050 2020000"
   },
   {
     "name": "Gilgil Health Centre GBV Desk",
     "location": "Gilgil",
+    "county": "Nakuru",
     "type": "Medical",
     "phone": "051 2100000"
   },
   {
     "name": "Nakuru Women Counselling Centre",
     "location": "Nakuru",
+    "county": "Nakuru",
     "type": "Counselling",
     "phone": "051 2233000"
   },
@@ -265,18 +272,21 @@
   {
     "name": "Kisumu Women Counselling Centre",
     "location": "Kisumu",
+    "county": "Kisumu",
     "type": "Counselling",
     "phone": "057 2233440"
   },
   {
     "name": "Kakamega County Counselling Centre",
     "location": "Kakamega",
+    "county": "Kakamega",
     "type": "Counselling",
     "phone": "056 2100000"
   },
   {
     "name": "Bungoma Legal Aid Clinic",
     "location": "Bungoma",
+    "county": "Bungoma",
     "type": "Legal Aid",
     "phone": "055 2109999"
   },
@@ -284,12 +294,14 @@
   {
     "name": "Machakos GBV Recovery Centre",
     "location": "Machakos",
+    "county": "Machakos",
     "type": "Counselling",
     "phone": "044 2123456"
   },
   {
     "name": "Kitui Women Support Centre",
     "location": "Kitui",
+    "county": "Kitui",
     "type": "Counselling",
     "phone": "0700 445566"
   },
@@ -297,6 +309,7 @@
   {
     "name": "Embu Legal Aid Office",
     "location": "Embu",
+    "county": "Embu",
     "type": "Legal Aid",
     "phone": "068 2100000"
   },
@@ -304,18 +317,21 @@
   {
     "name": "Malindi Sub-County Hospital GBV Unit",
     "location": "Malindi",
+    "county": "Kilifi",
     "type": "Medical",
     "phone": "041 7521000"
   },
   {
     "name": "Mombasa Legal Aid Centre",
     "location": "Mombasa",
+    "county": "Mombasa",
     "type": "Legal Aid",
     "phone": "041 2311234"
   },
   {
     "name": "Likoni Women Counselling Centre",
     "location": "Likoni",
+    "county": "Mombasa",
     "type": "Counselling",
     "phone": "0700 667788"
   },
@@ -323,12 +339,14 @@
   {
     "name": "Dadaab Refugee GBV Support Centre",
     "location": "Dadaab",
+    "county": "Garissa",
     "type": "Counselling",
     "phone": "0700 110011"
   },
   {
     "name": "Lodwar County Referral Hospital GBV Unit",
-    "location": "Turkana",
+    "location": "Lodwar",
+    "county": "Turkana",
     "type": "Medical",
     "phone": "054 2100000"
   }
